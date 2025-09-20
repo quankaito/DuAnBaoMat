@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Chi Tiết Bệnh Nhân{% endblock %}
+{% block content %}
+<h2>Chi Tiết Bệnh Nhân: {{ object.ho_ten }}</h2>
+<div class="card">
+    <div class="card-body">
+        <p><strong>Họ Tên:</strong> {{ object.ho_ten }}</p>
+        <p><strong>Ngày Sinh:</strong> {{ object.ngay_sinh }}</p>
+        <p><strong>Địa Chỉ:</strong> {{ object.dia_chi }}</p>
+        <p><strong>Số Điện Thoại:</strong> {{ object.so_dien_thoai }}</p>
+        <p><strong>Số CMND (đã giải mã):</strong> <strong class="text-success">{{ decrypted_cmnd }}</strong></p>
+
+        <p><strong>Số CMND (lưu trong CSDL):</strong>
+            <span class="text-danger" style="word-break: break-all;">{{ object.so_cmnd }}</span>
+        </p>
+
+    </div>
+</div>
+<a href="{% url 'benhnhan_list_db' %}" class="btn btn-secondary mt-3">Quay Lại Danh Sách</a>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Thêm/Sửa Bệnh Nhân{% endblock %}
+{% block content %}
+<h2>{% if object %}Sửa Thông Tin Bệnh Nhân{% else %}Thêm Bệnh Nhân Mới{% endif %}</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Lưu Lại</button>
+    <a href="{% url 'benhnhan_list_db' %}" class="btn btn-secondary">Hủy</a>
+</form>
+{% endblock %}

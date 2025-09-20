@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Danh Sách Bệnh Nhân{% endblock %}
+{% block content %}
+<h2>Danh Sách Bệnh Nhân</h2>
+<a href="{% url 'benhnhan_new' %}" class="btn btn-primary mb-3">Thêm Bệnh Nhân Mới</a>
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Họ Tên</th>
+            <th>Ngày Sinh</th>
+            <th>Số CMND (đã mã hóa)</th>
+            <th>Hành Động</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for bn in benhnhan_list %}
+        <tr>
+            <td>{{ bn.id_benh_nhan }}</td>
+            <td>{{ bn.ho_ten }}</td>
+            <td>{{ bn.ngay_sinh }}</td>
+            <td style="word-break: break-all;">{{ bn.so_cmnd }}</td>
+            <td>
+                <a href="{% url 'benhnhan_detail' bn.pk %}" class="btn btn-info btn-sm">Xem</a>
+                <a href="{% url 'benhnhan_edit' bn.pk %}" class="btn btn-warning btn-sm">Sửa</a>
+                <a href="{% url 'benhnhan_delete' bn.pk %}" class="btn btn-danger btn-sm">Xóa</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" class="text-center">Chưa có bệnh nhân nào.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

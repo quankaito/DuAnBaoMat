@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Danh Sách Hồ Sơ Bệnh Án{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Danh Sách Hồ Sơ Bệnh Án</h2>
+    <a href="{% url 'hoso_new' %}" class="btn btn-primary">Tạo Hồ Sơ Mới</a>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Bệnh Nhân</th>
+            <th scope="col">Bác Sĩ Phụ Trách</th>
+            <th scope="col">Ngày Khám</th>
+            <th scope="col">Chẩn Đoán (đã mã hóa)</th>
+            <th scope="col">Hành Động</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for hoso in hoso_list %}
+        <tr>
+            <td>{{ hoso.id_ho_so }}</td>
+            <td>{{ hoso.benh_nhan.ho_ten }}</td>
+            <td>{{ hoso.bac_si.username }}</td>
+            <td>{{ hoso.ngay_kham|date:"d/m/Y H:i" }}</td>
+            <td style="word-break: break-all; font-size: 0.8em;">{{ hoso.chan_doan|truncatechars:80 }}</td>
+            <td>
+                <a href="{% url 'hoso_detail' hoso.pk %}" class="btn btn-info btn-sm">Xem Chi Tiết</a>
+                <!-- Các chức năng Sửa/Xóa có thể được thêm vào sau -->
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" class="text-center">Chưa có hồ sơ bệnh án nào.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

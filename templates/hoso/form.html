@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{% if object %}
+Sửa Hồ Sơ Bệnh Án
+{% else %}
+Tạo Hồ Sơ Bệnh Án Mới
+{% endif %}
+{% endblock %}
+
+{% block content %}
+<h2>
+    {% if object %}
+    Sửa Hồ Sơ Bệnh Án cho: {{ object.benh_nhan.ho_ten }}
+    {% else %}
+    Tạo Hồ Sơ Bệnh Án Mới
+    {% endif %}
+</h2>
+
+<div class="card mt-3">
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %} <!-- Thẻ bảo mật bắt buộc của Django -->
+
+            <!-- Hiển thị các trường của form một cách đơn giản -->
+            {{ form.as_p }}
+
+            <button type="submit" class="btn btn-primary">Lưu Lại</button>
+            <a href="{% url 'hoso_list' %}" class="btn btn-secondary">Hủy</a>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

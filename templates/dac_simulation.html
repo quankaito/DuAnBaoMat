@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Mô Phỏng DAC{% endblock %}
+{% block content %}
+<h2>Mô Phỏng Điều Khiển Truy Cập Tùy Quyền (DAC)</h2>
+<p>Chọn một vai trò CSDL để xem họ có thể truy vấn dữ liệu nào.</p>
+
+<div class="card">
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="role" class="form-label">Chọn vai trò:</label>
+                <select name="role">
+                    {% for r in roles %}
+                    {% if r == selected_role %}
+                    <option value="{{ r }}" selected>{{ r }}</option>
+                    {% else %}
+                    <option value="{{ r }}">{{ r }}</option>
+                    {% endif %}
+                    {% endfor %}
+                </select>
+
+            </div>
+            <button type="submit" class="btn btn-primary">Thực Hiện Truy Vấn</button>
+        </form>
+    </div>
+</div>
+
+{% if selected_role %}
+<div class="mt-4">
+    <h4>Kết quả cho vai trò: {{ selected_role }}</h4>
+    <p><strong>Câu truy vấn đã thực thi:</strong></p>
+    <pre class="bg-light p-2"><code>{{ query }}</code></pre>
+
+    {% if error %}
+    <div class="alert alert-danger">
+        <strong>Thất bại!</strong> Vai trò này không có quyền thực hiện truy vấn.
+        <p>Lỗi từ Oracle: {{ error }}</p>
+    </div>
+    {% elif results %}
+    <div class="alert alert-success">
+        <strong>Thành công!</strong> Vai trò này có quyền xem dữ liệu.
+    </div>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                {% for key in results.0.keys %}
+                <th>{{ key }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in results %}
+            <tr>
+                {% for value in row.values %}
+                <td>{{ value }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="alert alert-warning">Không có dữ liệu để hiển thị.</div>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

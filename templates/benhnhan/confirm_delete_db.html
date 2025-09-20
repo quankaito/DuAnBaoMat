@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Xác Nhận Xóa{% endblock %}
+{% block content %}
+<h2>Bạn có chắc chắn muốn xóa bệnh nhân "{{ object.ho_ten }}"?</h2>
+<form method="post">
+    {% csrf_token %}
+    <p>Hành động này không thể hoàn tác.</p>
+    <button type="submit" class="btn btn-danger">Xác Nhận Xóa</button>
+    <a href="{% url 'benhnhan_list_db' %}" class="btn btn-secondary">Hủy</a>
+</form>
+{% endblock %}

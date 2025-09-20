@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block title %}Quản Lý Session{% endblock %}
+{% block content %}
+<h2>Oracle Sessions (CSDL)</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>SID</th>
+            <th>Serial</th>
+            <th>Username</th>
+            <th>Status</th>
+            <th>Machine</th>
+            <th>Program</th>
+            <th>Logon Time</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in oracle_sessions %}
+        <tr>
+            <td>{{ s.SID }}</td>
+            <td>{{ s.SERIAL_ }}</td>
+            <td>{{ s.USERNAME }}</td>
+            <td>{{ s.STATUS }}</td>
+            <td>{{ s.MACHINE }}</td>
+            <td>{{ s.PROGRAM }}</td>
+            <td>{{ s.LOGON_TIME }}</td>
+            <td>
+                <form method="post" onsubmit="return confirm('Bạn có chắc muốn hủy Oracle session này?');">
+                    {% csrf_token %}
+                    <input type="hidden" name="sid" value="{{ s.SID }}">
+                    <input type="hidden" name="serial" value="{{ s.SERIAL_ }}">
+                    <button type="submit" class="btn btn-danger btn-sm">Kill</button>
+                </form>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="8">Không có Oracle session nào.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2>Django Sessions (Ứng dụng Web)</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Last Login</th>
+            <th>Session Key</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in django_sessions %}
+        <tr>
+            <td>{{ s.username }}</td>
+            <td>{{ s.last_login }}</td>
+            <td>{{ s.session_key }}</td>
+            <td>
+                <form method="post" onsubmit="return confirm('Bạn có chắc muốn logout user này?');">
+                    {% csrf_token %}
+                    <input type="hidden" name="session_key" value="{{ s.session_key }}">
+                    <button type="submit" class="btn btn-warning btn-sm">Kill</button>
+                </form>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">Không có Django session nào.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

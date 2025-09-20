@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Chi Tiết Hồ Sơ Bệnh Án{% endblock %}
+
+{% block content %}
+<h2>Chi Tiết Hồ Sơ của Bệnh Nhân: {{ object.benh_nhan.ho_ten }}</h2>
+
+<div class="card mt-3">
+    <div class="card-header">
+        Thông Tin Chung
+    </div>
+    <div class="card-body">
+        <p><strong>Bác Sĩ Phụ Trách:</strong> {{ object.bac_si.username }}</p>
+        <p><strong>Ngày Khám:</strong> {{ object.ngay_kham|date:"d/m/Y H:i:s" }}</p>
+        <p><strong>Triệu Chứng:</strong></p>
+        <p style="white-space: pre-wrap;">{{ object.trieu_chung }}</p>
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-header bg-warning text-dark">
+        Phần Dữ Liệu Nhạy Cảm (Chẩn Đoán)
+    </div>
+    <div class="card-body">
+        <h5>Nội dung giải mã được:</h5>
+        <div class="alert alert-success">
+            <!-- Biến 'decrypted_chan_doan' được truyền từ view -->
+            <strong style="white-space: pre-wrap;">{{ decrypted_chan_doan }}</strong>
+        </div>
+
+        <hr>
+
+        <h5>Dữ liệu gốc lưu trong CSDL (đã mã hóa):</h5>
+        <div class="alert alert-danger"
+            style="word-break: break-all; font-family: monospace, monospace; font-size: 0.9em;">
+            <!-- Dữ liệu gốc từ object -->
+            {{ object.chan_doan }}
+        </div>
+    </div>
+</div>
+
+<!-- ... (Thêm vào sau phần Chẩn Đoán) ... -->
+
+<div class="card mt-4">
+    <div class="card-header bg-info text-white">
+        Phần Dữ Liệu Lớn (Chi Tiết Điều Trị - Mã Hóa Lai)
+    </div>
+    <div class="card-body">
+        <h5>Nội dung giải mã được:</h5>
+        <div class="alert alert-primary">
+            <strong style="white-space: pre-wrap;">{{ decrypted_dieu_tri }}</strong>
+        </div>
+
+        <hr>
+
+        <h5>Dữ liệu gốc lưu trong CSDL (dạng JSON):</h5>
+        <div class="alert alert-secondary"
+            style="word-break: break-all; font-family: monospace, monospace; font-size: 0.9em;">
+            {{ object.chi_tiet_dieu_tri }}
+        </div>
+    </div>
+</div>
+
+<a href="{% url 'hoso_list' %}" class="btn btn-secondary mt-3">Quay Lại Danh Sách</a>
+{% endblock %}
